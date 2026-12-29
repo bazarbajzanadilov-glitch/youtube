@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-import { hashPassword } from '../server/passwordHash.js'
+import { hashPassword, verifyPasswordHash } from '../server/passwordHash.js'
 import { isSiteRequestAuthorized } from '../server/siteSession.js'
 
 function supabaseConfig() {
@@ -20,8 +20,9 @@ function bearerToken(request) {
 export default async function handler(request, response) {
   response.setHeader('Cache-Control', 'private, no-store')
 
-  if (request.method !== 'POST') {
-    response.setHeader('Allow', 'POST')
+  const reading = request.method === 'GET'
+  if (!reading && request.method !== 'POST') {
+    response.setHeader('Allow', 'GET, POST')
     return response.status(405).json({ error: 'Method not allowed' })
   }
 
@@ -32,21 +33,21 @@ export default async function handler(request, response) {
   const password = typeof request.body?.password === 'string'
     ? request.body.password
     : ''
-  if (password.length < 4) {
+  if (!reading && password.length < 4) {
     return response.status(400).json({ error: 'Пароль сайта должен содержать не менее 4 символов' })
   }
 
   try {
     const { url, publishableKey, secretKey } = supabaseConfig()
     const token = bearerToken(request)
-    if (!token) return response.status(401).json({ error: 'Требуется вход в админку' })
+    if (!token) return response.status(401).json({ error: 'Войдите для управления каналом' })
 
     const authClient = createClient(url, publishableKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     })
     const { data: authData, error: authError } = await authClient.auth.getUser(token)
     if (authError || !authData.user) {
-      return response.status(401).json({ error: 'Сессия админки истекла' })
+      return response.status(401).json({ error: 'Сессия истекла' })
     }
 
     const adminClient = createClient(url, secretKey, {
@@ -59,21 +60,27 @@ export default async function handler(request, response) {
       .maybeSingle()
 
     if (adminError || !admin) {
-      return response.status(403).json({ error: 'Нет доступа к админке' })
+      return response.status(403).json({ error: 'Нет доступа к управлению каналом' })
     }
 
-    const { error: updateError } = await adminClient
-      .from('site_settings')
-      .upsert({
-        id: 'primary',
-        site_password_hash: hashPassword(password),
-        updated_at: new Date().toISOString(),
-        updated_by: authData.user.id,
-      }, { onConflict: 'id' })
+    if (reading) {
+      const { data, error } = await adminClient.rpc('read_site_password').maybeSingle()
+      if (error) throw error
+      if (!data || !verifyPasswordHash(data.password_value, data.password_hash)) {
+        return response.status(409).json({ error: 'Для просмотра сначала задайте новый пароль сайта' })
+      }
+      return response.status(200).json({ password: data.password_value })
+    }
+
+    const { error: updateError } = await adminClient.rpc('set_site_password', {
+      p_password: password,
+      p_hash: hashPassword(password),
+      p_admin: authData.user.id,
+    })
 
     if (updateError) throw updateError
     return response.status(200).json({ ok: true })
   } catch {
-    return response.status(500).json({ error: 'Не удалось изменить пароль сайта' })
+    return response.status(500).json({ error: reading ? 'Не удалось получить пароль сайта' : 'Не удалось изменить пароль сайта' })
   }
 }

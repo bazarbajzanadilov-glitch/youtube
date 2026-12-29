@@ -72,8 +72,7 @@ export default function TopBar() {
         <button type="button" className={`${s.iconBtn} ${s.sparkleBtn}`} onClick={() => go('video-analytics/video')} aria-label="Спросить у Студии"><SparkleIcon size={24}/></button>
         <button type="button" className={s.iconBtn} onClick={handleHardReset} aria-label="Уведомления"><BellIcon size={24}/></button>
         <button type="button" className={s.createBtn} onClick={() => go('admin')}>
-          <span className={s.createLabel}><PlusBoxIcon size={24}/>Создать</span>
-          <span className={s.adminLabel}>Админка</span>
+          <PlusBoxIcon size={24}/>Создать
         </button>
         <div className={s.profileWrap} ref={profileWrapRef}>
           <button

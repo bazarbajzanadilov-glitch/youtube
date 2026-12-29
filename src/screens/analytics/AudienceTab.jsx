@@ -95,8 +95,8 @@ export default function AudienceTab({ data, onOpenAdmin }) {
     return (
       <EmptyState
         title="Аудитория ещё не сформирована"
-        description="Добавьте видео и подписчиков в админке — здесь появится подробная разбивка."
-        action={<button type="button" className={s.linkBtn} onClick={onOpenAdmin}>Открыть админку</button>}
+        description="Добавьте видео и подписчиков в настройках канала — здесь появится подробная разбивка."
+        action={<button type="button" className={s.linkBtn} onClick={onOpenAdmin}>Управление каналом</button>}
       />
     )
   }

@@ -136,7 +136,7 @@ export default function ProfileMenu({
           icon={MdSwitchAccount}
           label="Сменить аккаунт"
           trailing={<MdChevronRight size={24} />}
-          onClick={() => notify('Смена аккаунта')}
+          onClick={() => navigate('admin')}
         />
         <MenuRow icon={MdLogout} label="Выйти" href="/api/site-logout" />
       </div>

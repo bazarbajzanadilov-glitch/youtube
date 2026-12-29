@@ -36,7 +36,7 @@ export default function Screen8aProfile() {
           <div className={s.actionsRight}>
             <button type="button" className={s.linkBtn}>Посмотреть на канале</button>
             <button type="button" className={s.cancel} onClick={() => go('dashboard')}>Закрыть</button>
-            <button type="button" className={s.publish} onClick={() => go('admin')}>Открыть админку</button>
+            <button type="button" className={s.publish} onClick={() => go('admin')}>Управление каналом</button>
           </div>
         </div>
         <div className={s.tabs}>
@@ -78,7 +78,7 @@ export default function Screen8aProfile() {
             <div>
               <div className={s.helperTextWide}>Рекомендуемое разрешение изображения — не менее 98 x 98 пикселей в формате PNG или GIF. Анимированные изображения не поддерживаются. Размер файла — не более 4 МБ.</div>
               <div className={s.inlineActionRow}>
-                <button type="button" className={s.uploadBtn} onClick={() => go('admin')}>Изменить в админке</button>
+                <button type="button" className={s.uploadBtn} onClick={() => go('admin')}>Изменить</button>
               </div>
             </div>
           </div>

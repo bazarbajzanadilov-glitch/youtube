@@ -124,8 +124,8 @@ export default function ContentTab({ data, onOpenAdmin, onOpenVideoAnalytics }) 
     return (
       <EmptyState
         title="Пока нет данных по контенту"
-        description="Добавьте видео в админке — здесь появятся просмотры, реакции и лучшие ролики."
-        action={<button type="button" className={s.linkBtn} onClick={onOpenAdmin}>Открыть админку</button>}
+        description="Добавьте видео — здесь появятся просмотры, реакции и лучшие ролики."
+        action={<button type="button" className={s.linkBtn} onClick={onOpenAdmin}>Управление каналом</button>}
       />
     )
   }

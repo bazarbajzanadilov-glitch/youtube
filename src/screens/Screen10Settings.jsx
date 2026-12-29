@@ -223,7 +223,7 @@ export default function Screen10Settings() {
           </div>
           <div className={s.modalFooter}>
             <button type="button" className={s.btnGhost} onClick={closeModal}>Закрыть</button>
-            <button type="button" className={s.btnSave} onClick={() => go('admin')}>Открыть админку</button>
+            <button type="button" className={s.btnSave} onClick={() => go('admin')}>Управление каналом</button>
           </div>
         </div>
       </div>

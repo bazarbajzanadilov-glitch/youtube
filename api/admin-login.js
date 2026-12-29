@@ -65,7 +65,7 @@ export function createAdminLoginHandler({ createSupabaseClient = createClient } 
       if (token) {
         const { data, error } = await authClient.auth.getUser(token)
         if (error || !data?.user) {
-          return response.status(401).json({ error: 'Сессия админки истекла' })
+          return response.status(401).json({ error: 'Сессия истекла' })
         }
         user = data.user
       } else {
@@ -95,7 +95,7 @@ export function createAdminLoginHandler({ createSupabaseClient = createClient } 
       if (adminError) throw adminError
       if (!admin) {
         if (session) await authClient.auth.signOut().catch(() => {})
-        return response.status(403).json({ error: 'Нет доступа к админке' })
+        return response.status(403).json({ error: 'Нет доступа к управлению каналом' })
       }
 
       setAuthorizedSiteCookie(request, response)

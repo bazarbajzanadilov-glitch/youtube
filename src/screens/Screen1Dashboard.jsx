@@ -230,7 +230,7 @@ export default function Screen1Dashboard() {
                 <h2 className={s.cardTitle}>Эффективность последнего видео</h2>
                 <div className={s.emptyCard}>
                   Пока нет видео.{' '}
-                  <button type="button" className={s.emptyLink} onClick={() => go('admin')}>Добавьте первое в админке</button>
+                  <button type="button" className={s.emptyLink} onClick={() => go('admin')}>Добавить первое видео</button>
                 </div>
               </div>
             )}

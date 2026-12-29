@@ -85,12 +85,12 @@ export default function Screen2Content() {
         {videos.length === 0 ? (
           <div className={s.empty}>
             На канале пока нет видео.{' '}
-            <button type="button" className={s.emptyLink} onClick={() => go('admin')}>Добавьте первое в админке →</button>
+            <button type="button" className={s.emptyLink} onClick={() => go('admin')}>Добавить первое видео →</button>
           </div>
         ) : filteredVideos.length === 0 ? (
           <div className={s.empty}>
             В разделе «{activeLabel}» пока нет материалов.{' '}
-            <button type="button" className={s.emptyLink} onClick={() => go('admin')}>Откройте админку и добавьте нужный тип →</button>
+            <button type="button" className={s.emptyLink} onClick={() => go('admin')}>Добавить контент этого типа →</button>
             {activeLabel === 'Shorts' ? (
               <div>
                 <button type="button" className={s.emptyLink} onClick={() => go('video-analytics/shorts')}>Открыть аналитику Shorts →</button>

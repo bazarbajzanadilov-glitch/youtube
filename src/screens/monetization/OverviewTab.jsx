@@ -61,9 +61,9 @@ export default function MonetizationOverviewTab({
               <div className={sx.infoPanel}>
                 <div className={sx.panelCopy}>
                   <h3>Доход и инструменты монетизации недоступны</h3>
-                  <p>Включите монетизацию в админке, чтобы показывать источники дохода и партнерские функции.</p>
+                  <p>Включите монетизацию в настройках канала, чтобы показывать источники дохода и партнерские функции.</p>
                   <button type="button" className={sx.darkButton} onClick={onOpenAdmin}>
-                    Открыть админку
+                    Управление каналом
                   </button>
                 </div>
               </div>

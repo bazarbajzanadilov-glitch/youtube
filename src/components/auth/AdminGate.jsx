@@ -63,7 +63,7 @@ export default function AdminGate({ children }) {
       if (allowed) await completeAdminSession(session)
       else {
         await signOutAdmin().catch(() => {})
-        setError('У этой учётной записи нет доступа к админке')
+        setError('У этой учётной записи нет доступа к управлению каналом')
         setStatus('signed-out')
       }
     }
@@ -136,7 +136,7 @@ export default function AdminGate({ children }) {
     <div className={s.shell}>
       <form className={s.card} onSubmit={isSetupForm ? onPasswordSetup : onSubmit}>
         <div className={s.mark}>YT</div>
-        <h1>{isSetupForm ? 'Создайте пароль админки' : 'Вход в админку'}</h1>
+        <h1>{isSetupForm ? 'Создайте пароль для управления каналом' : 'Вход в управление каналом'}</h1>
         <label>
           <span>{isSetupForm ? 'Новый пароль' : 'Пароль'}</span>
           <input

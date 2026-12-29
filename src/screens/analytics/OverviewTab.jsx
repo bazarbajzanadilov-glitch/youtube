@@ -84,8 +84,8 @@ export default function OverviewTab({ data, onOpenAdmin, onOpenVideoAnalytics })
     return (
       <EmptyState
         title="Пока нет данных для аналитики"
-        description="Добавьте видео в админке — KPI и графики соберутся автоматически из тех же данных."
-        action={<button type="button" className={s.linkBtn} onClick={onOpenAdmin}>Открыть админку</button>}
+        description="Добавьте видео — KPI и графики соберутся автоматически из тех же данных."
+        action={<button type="button" className={s.linkBtn} onClick={onOpenAdmin}>Управление каналом</button>}
       />
     )
   }

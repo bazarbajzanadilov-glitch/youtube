@@ -21,6 +21,7 @@ import { DownloadIcon, LogoutIcon, TrashIcon, UploadFileIcon } from './admin/Adm
 import ChannelCardVisual from './admin/ChannelCardVisual.jsx'
 import VideoLibraryVisual from './admin/VideoLibraryVisual.jsx'
 import {
+  getSitePassword,
   signOutAdmin,
   updateSitePassword,
 } from '../data/adminRepository.js'
@@ -137,6 +138,19 @@ function Screen11AdminContent() {
   const [sitePassword, setSitePassword] = useState('')
   const [sitePasswordConfirm, setSitePasswordConfirm] = useState('')
   const [savingSitePassword, setSavingSitePassword] = useState(false)
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [readingPassword, setReadingPassword] = useState(false)
+
+  useEffect(() => {
+    if (!currentPassword) return
+    const hide = () => setCurrentPassword('')
+    const timer = window.setTimeout(hide, 30000)
+    document.addEventListener('visibilitychange', hide)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', hide)
+    }
+  }, [currentPassword])
   const [processingImage, setProcessingImage] = useState(null)
   const [selected, setSelected] = useState(() => new Set())
   const [bulkCount, setBulkCount] = useState('5')
@@ -600,9 +614,9 @@ function Screen11AdminContent() {
   async function onAdminSignOut() {
     try {
       await signOutAdmin()
-      showToast('Вы вышли из админки')
+      showToast('Вы вышли из панели управления')
     } catch (error) {
-      showToast(error.message || 'Не удалось выйти из админки')
+      showToast(error.message || 'Не удалось выйти из панели управления')
     }
   }
 
@@ -623,8 +637,25 @@ function Screen11AdminContent() {
   const onSaveKpiOverrides = autoSaved(updateKpiOverrides, 'Не удалось сохранить проценты')
   const onUpdateVideoNumbers = autoSaved(update, 'Не удалось сохранить видео')
 
+  async function toggleSitePassword() {
+    if (currentPassword) {
+      setCurrentPassword('')
+      return
+    }
+    setReadingPassword(true)
+    try {
+      const password = await getSitePassword()
+      if (!document.hidden) setCurrentPassword(password)
+    } catch (error) {
+      showToast(error.message)
+    } finally {
+      setReadingPassword(false)
+    }
+  }
+
   async function onSitePasswordChange(event) {
     event.preventDefault()
+    if (savingSitePassword || readingPassword) return
     if (sitePassword.length < 4) {
       showToast('Пароль сайта должен содержать не менее 4 символов')
       return
@@ -634,6 +665,7 @@ function Screen11AdminContent() {
       return
     }
 
+    setCurrentPassword('')
     setSavingSitePassword(true)
     try {
       await updateSitePassword(sitePassword)
@@ -654,7 +686,7 @@ function Screen11AdminContent() {
       <main className={s.main}>
         <div className={s.headerRow}>
           <div>
-            <h1 className={s.title}>Админка видео</h1>
+            <h1 className={s.title}>Управление видео</h1>
             <div className={s.subtitle}>Видео, канал и данные аналитики</div>
           </div>
           <div className={s.headerActions}>
@@ -684,8 +716,20 @@ function Screen11AdminContent() {
           <div className={s.panelHead}>
             <div>
               <h2>Доступ к сайту</h2>
-              <span>Общий пароль для всех посетителей. Пароль админки от него не зависит.</span>
+              <span>Общий пароль для всех посетителей. Для управления каналом используется отдельный пароль.</span>
             </div>
+          </div>
+          <div className={s.currentPassword}>
+            <span>Текущий пароль сайта</span>
+            <strong>{currentPassword || '••••'}</strong>
+            <button
+              type="button"
+              className={s.ghostBtn}
+              disabled={readingPassword || savingSitePassword}
+              onClick={toggleSitePassword}
+            >
+              {readingPassword ? 'Загрузка…' : currentPassword ? 'Скрыть' : 'Показать'}
+            </button>
           </div>
           <form className={s.securityForm} onSubmit={onSitePasswordChange}>
             <label className={s.field}>
@@ -711,7 +755,7 @@ function Screen11AdminContent() {
             <button
               type="submit"
               className={s.submitBtn}
-              disabled={!sitePassword || savingSitePassword}
+              disabled={!sitePassword || savingSitePassword || readingPassword}
             >
               {savingSitePassword ? 'Сохранение…' : 'Сменить пароль сайта'}
             </button>

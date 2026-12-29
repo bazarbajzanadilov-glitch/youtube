@@ -194,7 +194,7 @@ export async function signInAdmin(password) {
 
 export async function restoreAdminSiteSession(session) {
   const accessToken = typeof session === 'string' ? session : session?.access_token
-  if (!accessToken) throw new Error('Сессия админки истекла')
+  if (!accessToken) throw new Error('Сессия истекла')
 
   const response = await fetch('/api/admin-login', {
     method: 'POST',
@@ -219,26 +219,38 @@ export async function updateAdminPassword(password) {
   if (error) throw error
 }
 
-export async function updateSitePassword(password) {
+async function sitePasswordRequest(method, password) {
   const supabase = getSupabaseClient()
   const { data, error } = await supabase.auth.getSession()
   if (error || !data.session) {
-    throw new Error('Требуется вход в админку')
+    throw new Error('Войдите для управления каналом')
   }
 
   const response = await fetch('/api/admin-site-password', {
-    method: 'POST',
+    method,
+    cache: 'no-store',
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${data.session.access_token}`,
     },
-    body: JSON.stringify({ password }),
+    body: method === 'POST' ? JSON.stringify({ password }) : undefined,
   })
   const result = await response.json().catch(() => ({}))
   if (!response.ok) {
-    throw new Error(result.error || 'Не удалось изменить пароль сайта')
+    throw new Error(result.error || 'Ошибка доступа к паролю сайта')
   }
+  return result
+}
+
+export async function getSitePassword() {
+  const result = await sitePasswordRequest('GET')
+  if (!result.password) throw new Error('Не удалось получить пароль сайта')
+  return result.password
+}
+
+export function updateSitePassword(password) {
+  return sitePasswordRequest('POST', password)
 }
 
 export async function isCurrentUserAdmin() {

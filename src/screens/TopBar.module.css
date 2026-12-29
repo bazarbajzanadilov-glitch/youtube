@@ -110,6 +110,7 @@
 
 .createBtn {
   height: var(--studio-control-height-md);
+  gap: 6px;
   display: flex;
   align-items: center;
   padding: 0 12px;
@@ -123,12 +124,6 @@
   cursor: pointer;
 }
 .createBtn:hover { background: var(--studio-hover); }
-.createLabel {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.adminLabel { display: none; }
 
 .profileWrap {
   position: relative;
@@ -217,8 +212,7 @@
     padding: 0 10px;
     border-radius: 20px;
   }
-  .createLabel { display: none; }
-  .adminLabel { display: inline; }
+  .createBtn svg { display: none; }
   .profileWrap {
     margin-left: 4px;
   }

@@ -76,7 +76,7 @@ export default function MonetizationSectionTab({ section, analytics, enabled, on
                   {enabled ? (
                     <button type="button" className={sx.whiteButton} onClick={onOpenAnalytics}>Открыть аналитику дохода</button>
                   ) : (
-                    <button type="button" className={sx.darkButton} onClick={onOpenAdmin}>Открыть админку</button>
+                    <button type="button" className={sx.darkButton} onClick={onOpenAdmin}>Управление каналом</button>
                   )}
                 </div>
               </div>

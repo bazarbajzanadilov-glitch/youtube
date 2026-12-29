@@ -122,8 +122,8 @@ const SCREENS = [
   {
     key: 'admin',
     route: 'admin',
-    name: 'Админка',
-    documentTitle: 'Админка - YouTube Studio',
+    name: 'Управление каналом',
+    documentTitle: 'Управление каналом - YouTube Studio',
     Component: Screen11Admin,
   },
 ]

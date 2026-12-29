@@ -40,7 +40,7 @@ export default function Screen5Subtitles() {
         {videos.length === 0 || filteredVideos.length === 0 ? (
           <div className={s.empty}>
             {emptyLabel}{' '}
-            {!isDraftsTab ? <button type="button" className={s.emptyLink} onClick={() => go('admin')}>Добавьте видео в админке →</button> : null}
+            {!isDraftsTab ? <button type="button" className={s.emptyLink} onClick={() => go('admin')}>Добавьте видео →</button> : null}
           </div>
         ) : (
           <table className={s.table}>
