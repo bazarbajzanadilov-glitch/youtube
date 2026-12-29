@@ -88,9 +88,9 @@
 }
 
 .resetBtn {
-  height: 28px;
+  min-height: 28px;
   margin-top: 4px;
-  padding: 0 12px;
+  padding: 6px 12px;
   border: 0;
   border-radius: 14px;
   background: var(--studio-hover);

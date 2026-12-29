@@ -112,7 +112,6 @@
   height: var(--studio-control-height-md);
   display: flex;
   align-items: center;
-  gap: 6px;
   padding: 0 12px;
   border: 1px solid var(--studio-border-strong);
   border-radius: calc(var(--studio-control-height-md) / 2);
@@ -124,6 +123,12 @@
   cursor: pointer;
 }
 .createBtn:hover { background: var(--studio-hover); }
+.createLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.adminLabel { display: none; }
 
 .profileWrap {
   position: relative;
@@ -208,8 +213,12 @@
     display: none;
   }
   .createBtn {
-    display: none;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 20px;
   }
+  .createLabel { display: none; }
+  .adminLabel { display: inline; }
   .profileWrap {
     margin-left: 4px;
   }
@@ -217,4 +226,10 @@
     width: 30px;
     height: 30px;
   }
+}
+
+@media (max-width: 350px) {
+  .logoWrap img { max-width: 88px; }
+  .searchWrap { margin-left: 0; }
+  .createBtn { padding: 0 7px; }
 }
